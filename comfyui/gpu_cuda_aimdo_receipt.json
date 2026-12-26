@@ -1,0 +1,178 @@
+{
+  "commitSha": "5a55e90e7ee9d2f8e119b8136d14c1ffaac48e1d",
+  "host": {
+    "system": "Windows",
+    "arch": "ARM64",
+    "memoryBytes": 101461712896
+  },
+  "nvidiaGpus": [
+    {
+      "uuid": "GPU-fb70ae5b-94bb-50fa-9e8c-131ae36936e9",
+      "name": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+      "vramMb": 32768,
+      "driver": "621.01",
+      "usedMb": 1836
+    }
+  ],
+  "sharedRuntimeDir": "comfyui-nvidia-0.49.0-1776b6b8256b",
+  "comfyuiVersion": "0.49.0",
+  "gpuProbe": {
+    "pythonVersion": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:49:17) [MSC v.1944 64 bit (ARM64)]",
+    "pythonVersionInfo": [
+      3,
+      14,
+      8
+    ],
+    "platformMachine": "ARM64",
+    "sysconfigPlatform": "win-arm64",
+    "pythonPeMachine": "0xaa64",
+    "appLocalDlls": {
+      "msvcp140.dll": {
+        "path": "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\engines\\comfyui-nvidia-0.49.0-1776b6b8256b\\portable-0.49.0\\python_embeded\\msvcp140.dll",
+        "peMachine": "0xaa64"
+      },
+      "msvcp140_atomic_wait.dll": {
+        "path": "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\engines\\comfyui-nvidia-0.49.0-1776b6b8256b\\portable-0.49.0\\python_embeded\\msvcp140_atomic_wait.dll",
+        "peMachine": "0xaa64"
+      },
+      "vcruntime140_threads.dll": {
+        "path": "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\engines\\comfyui-nvidia-0.49.0-1776b6b8256b\\portable-0.49.0\\python_embeded\\vcruntime140_threads.dll",
+        "peMachine": "0xaa64"
+      }
+    },
+    "torchVersion": "2.16.0.dev20261026+cu134",
+    "torchCudaVersion": "13.4",
+    "torchvisionVersion": "0.30.0.dev20261026+cu134",
+    "torchaudioVersion": "2.11.0.dev20261026+cu134",
+    "cudaAvailable": true,
+    "cudaDeviceCount": 1,
+    "cudaDevice0Name": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+    "cudaDevice0Capability": [
+      12,
+      1
+    ],
+    "cudaFp16Matmul1024Mean": -0.03560461848974228,
+    "torchBinariesPeMachine": {
+      "_C.cp314-win_arm64.pyd": "0xaa64",
+      "torch_cuda.dll": "0xaa64"
+    },
+    "comfyAimdoBinariesPeMachine": {
+      "aimdo.dll": "0xaa64",
+      "aimdo_rocm.dll": "0xaa64"
+    },
+    "comfyAimdoInit": true
+  },
+  "comfyuiGpuSystemStats": {
+    "system": {
+      "os": "win32",
+      "ram_total": 101461712896,
+      "ram_free": 69455974400,
+      "comfyui_version": "0.49.0",
+      "required_frontend_version": "1.61.21",
+      "installed_templates_version": "0.11.135",
+      "required_templates_version": "0.11.135",
+      "comfy_package_versions": [
+        {
+          "name": "comfyui-frontend-package",
+          "installed": "1.61.21",
+          "required": "1.61.21"
+        },
+        {
+          "name": "comfyui-workflow-templates",
+          "installed": "0.11.135",
+          "required": "0.11.135"
+        },
+        {
+          "name": "comfyui-embedded-docs",
+          "installed": "0.5.20",
+          "required": "0.5.20"
+        },
+        {
+          "name": "comfy-aimdo",
+          "installed": "0.6.2",
+          "required": "0.6.2"
+        },
+        {
+          "name": "comfy-kitchen",
+          "installed": "0.2.44",
+          "required": "0.2.44"
+        }
+      ],
+      "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:49:17) [MSC v.1944 64 bit (ARM64)]",
+      "pytorch_version": "2.16.0.dev20261026+cu134",
+      "embedded_python": true,
+      "deploy_environment": "local-portable",
+      "argv": [
+        "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\engines\\comfyui-nvidia-0.49.0-1776b6b8256b\\portable-0.49.0\\ComfyUI\\main.py",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "18288",
+        "--disable-auto-launch",
+        "--models-directory",
+        "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\hf-home\\hub",
+        "--output-directory",
+        "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\local-moss-sft\\outputs",
+        "--input-directory",
+        "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\local-moss-sft\\inputs",
+        "--temp-directory",
+        "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\local-moss-sft\\temp",
+        "--user-directory",
+        "C:\\Users\\padyu\\AppData\\Local\\Temp\\tmpt8esqlh0\\local-models\\local-moss-sft\\user",
+        "--vram-headroom",
+        "0.8",
+        "--fast-disk"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cuda:0 NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) : cudaMallocAsync",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 114709122252,
+        "vram_free": 114499407052,
+        "torch_vram_total": 0,
+        "torch_vram_free": 0
+      }
+    ]
+  },
+  "registeredNodes": {
+    "minimax_h3": [
+      "EmptyMiniMaxH3LatentAV",
+      "MiniMaxH3AddGuide",
+      "MiniMaxH3FunControlNetApply",
+      "MiniMaxH3ImageConditioning",
+      "MiniMaxH3ImageToVideo",
+      "MiniMaxH3LatentUpscaleWithModel",
+      "MiniMaxH3ReferenceToVideo",
+      "MiniMaxH3SigmaShift",
+      "ModelMergeMiniMaxH3",
+      "PH3ImageConditioning"
+    ],
+    "moss_image": [
+      "MOSSImageControl",
+      "MOSSImageLayoutPrompt",
+      "TextEncodeMOSSImageEdit"
+    ]
+  },
+  "comfyAimdoLogHighlights": [
+    "\u001b[32m[INFO]\u001b[0m aimdo: src-win/cuda-detour.c:38:INFO:aimdo_setup_hooks: installing 6 hooks",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src/control.c:269:INFO:comfy-aimdo NVML pressure enabled",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src-win/shmem-detect.c:76:INFO:comfy-aimdo DXCore adapter match: NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) runtime_luid=00000000:0001160d",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src-win/shmem-detect.c:112:INFO:comfy-aimdo WDDM adapter match: NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) runtime_luid=00000000:0001160d dxgi_luid=00000000:0001160d",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src/control.c:284:INFO:comfy-aimdo inited for GPU: NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) (VRAM: 109395 MB)",
+    "\u001b[32m[INFO]\u001b[0m DynamicVRAM support detected and enabled",
+    "\u001b[32m[INFO]\u001b[0m comfy-aimdo version: 0.6.2",
+    "\u001b[32m[INFO]\u001b[0m comfy-aimdo version: 0.6.2",
+    "\u001b[32m[INFO]\u001b[0m Starting server",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src-win/cuda-detour.c:38:INFO:aimdo_setup_hooks: installing 6 hooks",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src/control.c:269:INFO:comfy-aimdo NVML pressure enabled",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src-win/shmem-detect.c:76:INFO:comfy-aimdo DXCore adapter match: NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) runtime_luid=00000000:0001160d",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src-win/shmem-detect.c:112:INFO:comfy-aimdo WDDM adapter match: NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) runtime_luid=00000000:0001160d dxgi_luid=00000000:0001160d",
+    "\u001b[32m[INFO]\u001b[0m aimdo: src/control.c:284:INFO:comfy-aimdo inited for GPU: NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) (VRAM: 109395 MB)",
+    "\u001b[32m[INFO]\u001b[0m DynamicVRAM support detected and enabled",
+    "\u001b[32m[INFO]\u001b[0m comfy-aimdo version: 0.6.2",
+    "\u001b[32m[INFO]\u001b[0m comfy-aimdo version: 0.6.2",
+    "\u001b[32m[INFO]\u001b[0m Starting server"
+  ]
+}
