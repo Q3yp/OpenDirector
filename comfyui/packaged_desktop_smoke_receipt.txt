@@ -1,0 +1,90 @@
+Packaged Windows ARM64 Desktop Installer Smoke Receipt
+Base SHA: 99e145a2dfcdb47a360aeab4a1c801212e51c0ac
+Head SHA: 7adf3bba39bb13640bd21d5193f4dd540d5aa5a4
+Installer: OpenDirector-v0.1.10-win-arm64-unsigned.exe
+Installer bytes: 190232852
+Installer sha256: 94d181552e3408b14fcbd04da65b3e66d7e7330e67bfaa24461e123a260fb76a
+
+=== 1. Silent Install ===
+Install exit code: 0
+Installed locales: en-US.pak,zh-CN.pak
+Bundled python: C:\Users\padyu\odtmp\inst\resources\runtime\python\cpython-3.12.15-windows-aarch64-none\python.exe
+
+=== 2. smoke_directories.py ===
+python.exe : C:\Users\padyu\odtmp\inst\resources\runtime\python\cpython-3.12.15-windows-aarch64-none\Lib\site-packages\
+fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install 
+`httpx2` instead.
+At line:45 char:12
++ $outDir = (& $python -I -B -X utf8 apps/desktop/scripts/smoke_directo ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\padyu\...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+processed file: C:\Users\padyu\odtmp\smoke\tmp_jpod8xx\fixed\.opendirector
+Successfully processed 1 files; Failed processing 0 files
+processed file: C:\Users\padyu\odtmp\smoke\tmp_jpod8xx\fixed\.opendirector
+Successfully processed 1 files; Failed processing 0 files
+processed file: C:\Users\padyu\odtmp\smoke\tmp_jpod8xx\selected\.opendirector\local-inference
+Successfully processed 1 files; Failed processing 0 files
+processed file: C:\Users\padyu\odtmp\smoke\tmp_jpod8xx\default\.opendirector\local-inference\logs
+Successfully processed 1 files; Failed processing 0 files
+processed file: C:\Users\padyu\odtmp\smoke\tmp_jpod8xx\default\.opendirector\local-inference\logs
+Successfully processed 1 files; Failed processing 0 files
+processed file: C:\Users\padyu\odtmp\smoke\tmp_jpod8xx\selected\.opendirector\local-inference
+Successfully processed 1 files; Failed processing 0 files
+smoke_directories.py exit code: 0
+
+=== 3. ffmpeg-win/verify.py ===
+Verified PE architecture 0xaa64 for 12 binaries
+HEIF encode and decode passed
+encoders 211 missing required []
+decoders 504 missing required []
+filters 536 missing required []
+muxers 178 missing required []
+demuxers 359 missing required []
+ffmpeg-win/verify.py exit code: 0
+
+=== 4. smoke.mjs ===
+pip 26.2.2 from C:\Users\padyu\odtmp\inst\resources\runtime\python\cpython-3.12.15-windows-aarch64-none\Lib\site-packages\pip (python 3.12)
+
+pip 26.2.2 from C:\Users\padyu\odtmp\smoke\opendirector-desktop-qtmXeI\python env\Lib\site-packages\pip (python 3.12)
+
+node.exe : C:\Users\padyu\odtmp\inst\resources\runtime\python\cpython-3.12.15-windows-aarch64-none\Lib\site-packages\fa
+stapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `h
+ttpx2` instead.
+At line:61 char:14
++ ... outSmoke = (& node apps/desktop/scripts/smoke.mjs (Join-Path $install ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\padyu\...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+Packaged agent passed: engine=pi requests=1 reply='Hello 1f6f58d0-5581-42ad-931b-cf020527e19c' saved=2
+
+
+
+Packaged first run, canvas, media drag-and-drop, video fullscreen, authenticated API, isolation, both locales, hidden-window Host, reopen and sidebar preferences: passed
+smoke.mjs exit code: 0
+
+=== 5. smoke_moss.py architecture mismatch guard (expected fail-fast for x64 on arm64) ===
+python.exe : C:\Users\padyu\odtmp\inst\resources\runtime\python\cpython-3.12.15-windows-aarch64-none\Lib\site-packages\
+fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install 
+`httpx2` instead.
+At line:69 char:14
++ ... outGuard = (& $python -I -B -X utf8 apps/desktop/scripts/smoke_moss.p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\padyu\...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+Traceback (most recent call last):
+  File "C:\Users\padyu\.t3\worktrees\OpenDirector\feat-comfyui-win-arm64-67e2376f67c9a1f6\apps\desktop\scripts\smoke_mo
+ss.py", line 254, in <module>
+    assert catalog.windows_arch(local_hardware.host().arch) == expected_arch, (local_hardware.host(), expected_arch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (Host(system='Windows', arch='ARM64', memory_bytes=101461712896), 'x64')
+smoke_moss.py x64 guard exit code: 1
+
+=== 6. Silent Uninstall ===
+Uninstall exit code: 0 exe_exists=False
