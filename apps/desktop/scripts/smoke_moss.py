@@ -157,7 +157,10 @@ def pe_machine(path):
 is_arm64 = sys.argv[1] == 'arm64'
 expected_machine = 0xAA64 if is_arm64 else 0x8664
 assert pe_machine(sys.executable) == expected_machine, hex(pe_machine(sys.executable))
-for dll in ('msvcp140.dll', 'msvcp140_atomic_wait.dll', 'vcruntime140_threads.dll'):
+libraries = ('msvcp140.dll', 'msvcp140_atomic_wait.dll', 'vcruntime140_threads.dll')
+if is_arm64:
+    libraries += ('vcomp140.dll',)
+for dll in libraries:
     name = ctypes.create_unicode_buffer(32768)
     handle = ctypes.c_void_p(ctypes.WinDLL(dll)._handle)
     assert ctypes.windll.kernel32.GetModuleFileNameW(handle, name, len(name))

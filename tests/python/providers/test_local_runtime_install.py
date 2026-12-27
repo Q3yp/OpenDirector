@@ -548,6 +548,7 @@ def test_windows_weights_probe_once_for_multiple_files(tmp_path, monkeypatch):
 
 def test_portable_rejects_corruption_and_retries_without_touching_weights(tmp_path, monkeypatch):
     import httpx
+    from opendirector import local_hardware
     from opendirector.local_comfyui import catalog, installer as module
     from opendirector.local_comfyui.errors import ComfyUIError
 
@@ -557,9 +558,11 @@ def test_portable_rejects_corruption_and_retries_without_touching_weights(tmp_pa
     from io import BytesIO
     from zipfile import ZipFile
     wheel = BytesIO()
+    monkeypatch.setattr(local_hardware, 'host', lambda: local_hardware.Host(
+        system='Windows', arch='AMD64', memory_bytes=64 << 30))
     libraries = ('msvcp140.dll', 'msvcp140_atomic_wait.dll', 'vcruntime140_threads.dll')
     with ZipFile(wheel, 'w') as archive:
-        for name in (*libraries, 'other.dll'):
+        for name in (*libraries, 'vcomp140.dll', 'other.dll'):
             archive.writestr('msvc_runtime-14.51.36231.data/data/' + name, name.encode())
     runtime = wheel.getvalue()
     msvc_artifact = catalog.Artifact('runtime.whl', len(runtime), hashlib.sha256(runtime).hexdigest())
@@ -728,7 +731,7 @@ def test_windows_arm64_explicit_root_routes_to_shared_runtime_preserving_legacy_
 
     wheel = BytesIO()
     with ZipFile(wheel, 'w') as archive:
-        for name in module.MSVC_LIBRARIES:
+        for name in (*module.MSVC_LIBRARIES, 'vcomp140.dll'):
             archive.writestr('msvc_runtime-14.51.36231.data/data/' + name, pe_arm64)
     wheel_bytes = wheel.getvalue()
     downloads = []
@@ -772,6 +775,8 @@ def test_windows_arm64_explicit_root_routes_to_shared_runtime_preserving_legacy_
     assert downloads == [catalog.EXTRACTOR.filename, catalog.PORTABLE_ARM64.filename, catalog.MSVC_ARM64.filename]
     assert manager.layout.portable == expected_shared / f'portable-{catalog.COMFYUI_VERSION}'
     assert manager.layout.python.read_bytes() == pe_arm64
+    openmp = manager.layout.python.with_name('vcomp140.dll')
+    assert openmp.read_bytes() == pe_arm64
     for path, content in legacy_files.items():
         assert path.read_bytes() == content
     assert weight_file.read_bytes() == weight_data
@@ -816,6 +821,9 @@ def test_windows_arm64_explicit_root_routes_to_shared_runtime_preserving_legacy_
     partial_status = partial_manager.installer.install(accept_license=True, capabilities=['t2v'])
     assert partial_status.installed is True
     assert partial_marker.read_bytes() == b'incomplete-legacy'
+    openmp.unlink()
+    assert not manager.installer.runtime_ready()
+    assert not partial_manager.installer.env_ready()
 
 
 def test_artifact_space_plan_attributes_legacy_root_weights_to_root_volume(tmp_path, monkeypatch):

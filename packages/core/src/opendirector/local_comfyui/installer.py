@@ -212,7 +212,9 @@ class ComfyUIInstaller:
 
     def __init__(self, root: Path, *, client: httpx.Client | None = None):
         self.layout = Layout(Path(root))
+        self.msvc_libraries = MSVC_LIBRARIES
         if _is_windows_arm64():
+            self.msvc_libraries = (*MSVC_LIBRARIES, 'vcomp140.dll')
             self.layout.select_runtime()
         self._client = client
         self.cancel = threading.Event()
@@ -364,7 +366,7 @@ class ComfyUIInstaller:
                 if not (bundle / 'ComfyUI/main.py').is_file() or not (bundle / 'python_embeded/python.exe').is_file():
                     raise ComfyUIError('local_h3_source', detail=package.name)
                 with ZipFile(wheel) as archive:
-                    for name in MSVC_LIBRARIES:
+                    for name in self.msvc_libraries:
                         data = archive.read('msvc_runtime-14.51.36231.data/data/' + name)
                         (bundle / 'python_embeded' / name).write_bytes(data)
                 self._check_cancelled()
@@ -434,7 +436,7 @@ class ComfyUIInstaller:
 
     def env_ready(self) -> bool:
         return (self.layout.python.is_file() and (self.layout.portable / 'ready').is_file()
-                and all(self.layout.python.with_name(name).is_file() for name in MSVC_LIBRARIES))
+                and all(self.layout.python.with_name(name).is_file() for name in self.msvc_libraries))
 
     def ensure_env(self) -> None:
         self._check_cancelled()

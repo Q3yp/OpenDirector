@@ -38,7 +38,7 @@ x64 既有独立运行时继续使用原目录；Windows ARM64 保留既有独�
 | 组件 | 来源 | 大小 |
 | --- | --- | --- |
 | ComfyUI NVIDIA 便携包 | GitHub Releases 或 gh-proxy.com | 下载约 2.06 GB、解压约 4.6 GB（x64），或下载约 1.90 GB、解压约 4.1 GB（ARM64） |
-| 本地 C++ 运行库 | PyPI 上固定的 `msvc-runtime 14.51.36231`（x64 用 `cp313-win_amd64`，ARM64 用 `cp314-win_arm64`），校验大小和 SHA-256，仅提取三个 DLL 到内嵌 Python 目录 | 下载约 2 MB（x64）或约 3.6 MB（ARM64） |
+| 本地 C++ 运行库 | PyPI 上固定的 `msvc-runtime 14.51.36231`（x64 用 `cp313-win_amd64`，ARM64 用 `cp314-win_arm64`），校验大小和 SHA-256，x64 提取三个 DLL 到内嵌 Python 目录，ARM64 额外提取 PyTorch 所需的 OpenMP 运行库 `vcomp140.dll` | 下载约 2 MB（x64）或约 3.6 MB（ARM64） |
 | 扩散模型 `minimax_h3_fl2va_pruned_w6a8` | ModelScope `Comfy-Org/minimax-H3` | 15.98 GB |
 | 文本编码器 `qwen3vl_32b_minimax_h3_nvfp4_awq` | ModelScope | 15.69 GB |
 | 视频 VAE `minimax_h3_video_vae_int8_convrot` | ModelScope | 2.81 GB |

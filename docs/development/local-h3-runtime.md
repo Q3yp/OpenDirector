@@ -46,7 +46,7 @@ services have no dependency on a model implementation.
 | Component | Source | Size |
 | --- | --- | --- |
 | ComfyUI NVIDIA portable | GitHub Releases or gh-proxy.com | ~2.06 GB download / ~4.6 GB extracted (x64), or ~1.90 GB download / ~4.1 GB extracted (ARM64) |
-| App-local C++ runtime | Pinned `msvc-runtime 14.51.36231` from PyPI (`cp313-win_amd64` on x64, `cp314-win_arm64` on ARM64). Verify size and SHA-256 and extract only three DLLs beside embedded Python | ~2 MB (x64) or ~3.6 MB (ARM64) download |
+| App-local C++ runtime | Pinned `msvc-runtime 14.51.36231` from PyPI (`cp313-win_amd64` on x64, `cp314-win_arm64` on ARM64). Verify size and SHA-256. Extract three DLLs beside embedded Python on x64. On ARM64 also extract `vcomp140.dll` for PyTorch OpenMP support | ~2 MB (x64) or ~3.6 MB (ARM64) download |
 | Diffusion model `minimax_h3_fl2va_pruned_w6a8` | `Comfy-Org/minimax-H3` on ModelScope | 15.98 GB |
 | Text encoder `qwen3vl_32b_minimax_h3_nvfp4_awq` | ModelScope | 15.69 GB |
 | Video VAE `minimax_h3_video_vae_int8_convrot` | ModelScope | 2.81 GB |
