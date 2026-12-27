@@ -111,7 +111,8 @@ def exercise(workspace, weights, received, expected_arch):
         installer = engine.manager.installer
         layout = installer.layout
         assert layout.root == workspace.resolve() / '.opendirector/local-inference/local-moss-sft'
-        assert layout.models == (workspace.parent / 'weights' / 'hub').resolve()
+        expected_models = (workspace.parent / 'weights' / 'hub').resolve()
+        assert layout.models.resolve() == expected_models, (layout.models, expected_models)
         assert not layout.source.exists() and not layout.python.exists()
         inference = ensure_private(layout.root.parent)
         (inference / 'download-sources.toml').write_text('[sources.comfyui-portable]\nmirrors = []\n', encoding='utf-8')
@@ -257,4 +258,4 @@ with TemporaryDirectory() as directory:
     quit_during_install(Path(directory).resolve())
 
 with TemporaryDirectory() as directory:
-    deploy(Path(directory), Path(sys.argv[1]).resolve(strict=True), expected_arch)
+    deploy(Path(directory).resolve(strict=True), Path(sys.argv[1]).resolve(strict=True), expected_arch)
