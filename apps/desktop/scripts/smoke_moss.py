@@ -77,6 +77,7 @@ def deploy(root: Path, desktop: Path, expected_arch: str):
 
     gpu = local_hardware.NvidiaGpu(uuid='GPU-smoke', name='NVIDIA', vram_mb=24576, driver='580.0')
     workspace = root / '工程 data'
+    browser_env = os.environ.copy()
     with ThreadingHTTPServer(('127.0.0.1', 0), FixtureServer) as server, patch.dict(
         os.environ,
         {
@@ -92,14 +93,14 @@ def deploy(root: Path, desktop: Path, expected_arch: str):
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            exercise(workspace, artifacts, received, expected_arch)
+            exercise(workspace, artifacts, received, expected_arch, browser_env)
         finally:
             installation.startup_choice.cache_clear()
             server.shutdown()
             thread.join()
 
 
-def exercise(workspace, weights, received, expected_arch):
+def exercise(workspace, weights, received, expected_arch, browser_env):
     url = '/api/local-models/recipes/' + moss.RECIPE_ID
     headers = {'X-OpenDirector-Request': '1'}
     app = create_app()
@@ -125,7 +126,7 @@ def exercise(workspace, weights, received, expected_arch):
             print(f'MOSS smoke: portable from GitHub, setup {setup_seconds}s, launch {launch_seconds}s', flush=True)
             subprocess.run(['node', Path(__file__).with_name('smoke-moss.mjs'), base,
                             os.environ['HF_ENDPOINT'] + '/v1', str(setup_seconds), str(launch_seconds)],
-                           check=True, timeout=setup_seconds + launch_seconds + 60)
+                           env=browser_env, check=True, timeout=setup_seconds + launch_seconds + 60)
             record = httpx.get(base + url, headers=headers).raise_for_status().json()['deployment']
             supervisor = engine.manager.supervisor
             port = supervisor.running().port
